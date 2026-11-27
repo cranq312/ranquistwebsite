@@ -1,24 +1,33 @@
 <!DOCTYPE HTML>
 <html lang="en">
 <head>
-    <title>Ranquist Development</title>
+    <title>PAGE TITLE - Ranquist Development</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <meta itemprop="url" content="https://ranquist.com/"/>
+    <meta itemprop="name" content="Ranquist Development Group"/>
     <link rel="stylesheet" href="assets/css/main.css" />
     <link rel="shortcut icon" type="image/x-icon" href="images/ranquist-favicon.ico">
 </head>
-<body class="is-preload">
+<body class="is-preload" itemscope itemtype="https://schema.org/Organization">
     <div id="wrapper">
         <header id="header">
-            <div class="inner">
-                <div class="image wordmark">
-                    <a href="https://ranquist.com"><img src="images/wordmark.png" alt="Ranquist Wordmark" /></a>
-                </div>
-                <nav>
-                    <ul>
-                        <li><a href="#menu">Menu</a></li>
-                    </ul>
+            <div class="inner header-bar">
+                <a href="index.html" class="wordmark">
+                    <img src="images/wordmark.png" alt="Ranquist Development" />
+                </a>
+                <nav class="desktop-nav" aria-label="Primary">
+                    <a href="index.html">Current Projects</a>
+                    <a href="coming_soon.html">Coming Soon</a>
+                    <a href="past_projects.html">Past Projects</a>
+                    <a href="contact.html">Contact</a>
                 </nav>
+                <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <line x1="3" y1="8" x2="21" y2="8"></line>
+                        <line x1="3" y1="16" x2="21" y2="16"></line>
+                    </svg>
+                </button>
             </div>
         </header>
 
@@ -29,8 +38,8 @@
                 <a href="https://www.ranquist.com/"><span class="image main"><img src="images/pine lake coming soon.jpg" alt="Pine Lodge Image" /></span></a>
             </div>
         </div>
-
-        <footer id="footer">
+        
+<footer id="footer">
             <div class="inner">
                 <section>
                     <ul class="icons">
@@ -40,15 +49,22 @@
                     </ul>
                 </section>
                 <ul class="copyright">
-                    <li>&copy; Ranquist Development 2026. All rights reserved</li>
+                    <li>&copy; Ranquist Development 2026-2027. All rights reserved</li>
                 </ul>
             </div>
         </footer>
-    
-    </div> <nav id="menu">
-        <h2>Menu</h2>
+    </div>
+
+    <div class="menu-backdrop" id="menu-backdrop"></div>
+    <nav id="menu" aria-label="Mobile">
+        <button class="menu-close" type="button" aria-label="Close menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+            </svg>
+        </button>
         <ul>
-            <li><a href="index.html">Home - Current Projects</a></li>
+            <li><a href="index.html">Current Projects</a></li>
             <li><a href="coming_soon.html">Coming Soon</a></li>
             <li><a href="past_projects.html">Past Projects</a></li>
             <li><a href="contact.html">Contact</a></li>
