@@ -1,32 +1,44 @@
 document.addEventListener("DOMContentLoaded", function() {
     const body = document.body;
+    const menuToggle = document.querySelector(".menu-toggle");
     const menu = document.getElementById("menu");
+    const closeButton = menu ? menu.querySelector(".menu-close") : null;
+    const backdrop = document.getElementById("menu-backdrop");
 
-    setTimeout(() => body.classList.remove('is-preload'), 100);
+    requestAnimationFrame(function() {
+        body.classList.remove("is-preload");
+    });
 
-    if (menu) {
-        const closeBtn = document.createElement("a");
-        closeBtn.className = "close";
-        closeBtn.href = "#menu";
-        closeBtn.textContent = "Close";
-        menu.appendChild(closeBtn);
+    if (!menuToggle || !menu || !closeButton || !backdrop) {
+        return;
     }
 
-    document.addEventListener("click", function(event) {
-        const menuToggle = event.target.closest('a[href="#menu"]');
-        
-        if (menuToggle) {
-            event.preventDefault();
-            event.stopPropagation();
-            body.classList.toggle('is-menu-visible');
-        } else if (body.classList.contains('is-menu-visible') && !event.target.closest('#menu')) {
-            body.classList.remove('is-menu-visible');
+    function setMenuOpen(open) {
+        body.classList.toggle("is-menu-visible", open);
+        menuToggle.setAttribute("aria-expanded", String(open));
+
+        if (open) {
+            closeButton.focus();
+        } else {
+            menuToggle.focus();
         }
+    }
+
+    menuToggle.addEventListener("click", function() {
+        setMenuOpen(!body.classList.contains("is-menu-visible"));
+    });
+
+    closeButton.addEventListener("click", function() {
+        setMenuOpen(false);
+    });
+
+    backdrop.addEventListener("click", function() {
+        setMenuOpen(false);
     });
 
     document.addEventListener("keydown", function(event) {
-        if (event.key === "Escape" && body.classList.contains('is-menu-visible')) {
-            body.classList.remove('is-menu-visible');
+        if (event.key === "Escape" && body.classList.contains("is-menu-visible")) {
+            setMenuOpen(false);
         }
     });
 });
